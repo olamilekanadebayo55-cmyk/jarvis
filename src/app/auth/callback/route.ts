@@ -1,16 +1,19 @@
-import { createServerClient } from '@/lib/supabase/server';
 import { NextResponse } from 'next/server';
-import { redirect } from 'next/navigation';
+import { createServerClient } from '@/lib/supabase/server';
 
 export async function GET(request: Request) {
-  const { searchParams } = new URL(request.url);
+  const { searchParams, origin } = new URL(request.url);
   const code = searchParams.get('code');
-  const redirectTo = searchParams.get('redirect') || '/';
+  const requested = searchParams.get('redirect') || '/';
+  const safe = requested.startsWith('/') && !requested.startsWith('//') ? requested : '/';
 
   if (code) {
     const supabase = createServerClient();
-    await supabase.auth.exchangeCodeForSession(code);
+    const { error } = await supabase.auth.exchangeCodeForSession(code);
+    if (!error) {
+      return NextResponse.redirect(`${origin}${safe}`);
+    }
   }
 
-  redirect(redirectTo);
+  return NextResponse.redirect(`${origin}/auth/login`);
 }
