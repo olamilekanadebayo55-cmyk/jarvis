@@ -1,0 +1,51 @@
+{
+  "name": "JARVIS — Personal AI Chief of Staff",
+  "short_name": "JARVIS",
+  "description": "Your private AI-powered personal assistant for goals, freelance, and business management",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563EB",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "business"],
+  "shortcuts": [
+    {
+      "name": "Today's Tasks",
+      "short_name": "Tasks",
+      "description": "View today's tasks and priorities",
+      "url": "/goals",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Neolife Report",
+      "short_name": "Report",
+      "description": "Submit daily Neolife report",
+      "url": "/neolife",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "Freelance Pipeline",
+      "short_name": "Pipeline",
+      "description": "View freelance prospects and projects",
+      "url": "/freelance",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    }
+  ],
+  "prefer_related_applications": false,
+  "related_applications": []
+}

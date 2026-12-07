@@ -1,0 +1,70 @@
+# n8n Environment Variables for Render
+# Copy these into Render Dashboard → Your Service → Environment
+
+# ============================================
+# REQUIRED - n8n Core
+# ============================================
+N8N_BASIC_AUTH_ACTIVE=true
+N8N_BASIC_AUTH_USER=admin
+N8N_BASIC_AUTH_PASSWORD=your-strong-password-here
+
+N8N_HOST=0.0.0.0
+N8N_PORT=5678
+N8N_PROTOCOL=https
+N8N_EDITOR_BASE_URL=https://jarvis-n8n.onrender.com
+WEBHOOK_URL=https://jarvis-n8n.onrender.com
+
+GENERIC_TIMEZONE=Africa/Lagos
+TZ=Africa/Lagos
+
+# ============================================
+# REQUIRED - Database (Use Supabase Postgres)
+# Get these from Supabase Dashboard → Settings → Database
+# ============================================
+DB_TYPE=postgresdb
+DB_POSTGRESDB_HOST=db.xxxxxxxxxxxxxxxx.supabase.co
+DB_POSTGRESDB_PORT=5432
+DB_POSTGRESDB_DATABASE=postgres
+DB_POSTGRESDB_USER=postgres
+DB_POSTGRESDB_PASSWORD=your-supabase-database-password
+DB_POSTGRESDB_SSL_MODE=require
+
+# ============================================
+# REQUIRED - JARVIS Integration
+# ============================================
+# Your Vercel deployment URL (e.g., https://jarvis-abc123.vercel.app)
+NEXT_PUBLIC_APP_URL=https://your-app.vercel.app
+
+# Supabase Service Role Key (from Supabase → Settings → API)
+SUPABASE_SERVICE_ROLE_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+
+# ============================================
+# OPTIONAL - External Integrations (add as needed)
+# ============================================
+# Gmail/Calendar OAuth
+GOOGLE_CLIENT_ID=your-google-client-id
+GOOGLE_CLIENT_SECRET=your-google-client-secret
+
+# AI Providers
+OPENROUTER_API_KEY=sk-or-v1-...
+ANTHROPIC_API_KEY=sk-ant-...
+OPENAI_API_KEY=sk-...
+GEMINI_API_KEY=...
+
+# Email (if using n8n email node)
+N8N_EMAIL_SMTP_HOST=smtp.gmail.com
+N8N_EMAIL_SMTP_PORT=587
+N8N_EMAIL_SMTP_USER=your-email@gmail.com
+N8N_EMAIL_SMTP_PASS=your-app-password
+N8N_EMAIL_SENDER_EMAIL=your-email@gmail.com
+
+# ============================================
+# IMPORTANT NOTES
+# ============================================
+# 1. Free tier spins down after 15 min inactivity
+# 2. First request after spin-down takes ~30 seconds
+# 3. For true 24/7 without cold starts: Upgrade to Render Starter ($7/mo)
+# 4. n8n will auto-create its tables in Supabase on first run
+# 5. Import reminder-engine.json via n8n UI → Workflows → Import
+# 6. Set workflow to "Active" after importing
+# 7. Test each workflow manually first using "Execute Workflow"

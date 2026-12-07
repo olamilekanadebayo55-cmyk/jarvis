@@ -1,0 +1,276 @@
+{
+  "name": "JARVIS Reminder Engine",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "cronExpression": "0 7 * * *"
+            }
+          ]
+        }
+      },
+      "id": "1",
+      "name": "Morning Briefing Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "cronExpression": "0 19 * * 0"
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Weekly Review Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 450]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "cronExpression": "0 20 * * *"
+            }
+          ]
+        }
+      },
+      "id": "3",
+      "name": "Daily Report Reminder Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 600]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "cronExpression": "*/15 * * * *"
+            }
+          ]
+        }
+      },
+      "id": "4",
+      "name": "Task Reminder Check (Every 15min)",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 750]
+    },
+    {
+      "parameters": {
+        "url": "https://{{$env.NEXT_PUBLIC_APP_URL}}/api/reminders/morning-briefing",
+        "method": "POST",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.SUPABASE_SERVICE_ROLE_KEY}}"
+          }
+        }
+      },
+      "id": "5",
+      "name": "Send Morning Briefing",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://{{$env.NEXT_PUBLIC_APP_URL}}/api/reminders/weekly-review",
+        "method": "POST",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.SUPABASE_SERVICE_ROLE_KEY}}"
+          }
+        }
+      },
+      "id": "6",
+      "name": "Send Weekly Review Prompt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 450]
+    },
+    {
+      "parameters": {
+        "url": "https://{{$env.NEXT_PUBLIC_APP_URL}}/api/reminders/daily-report",
+        "method": "POST",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.SUPABASE_SERVICE_ROLE_KEY}}"
+          }
+        }
+      },
+      "id": "7",
+      "name": "Send Daily Report Reminder",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 600]
+    },
+    {
+      "parameters": {
+        "url": "https://{{$env.NEXT_PUBLIC_APP_URL}}/api/reminders/task-check",
+        "method": "POST",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.SUPABASE_SERVICE_ROLE_KEY}}"
+          }
+        }
+      },
+      "id": "8",
+      "name": "Check Task Reminders",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 750]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "cronExpression": "0 9 * * *"
+            }
+          ]
+        }
+      },
+      "id": "9",
+      "name": "Business Follow-ups Trigger",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 900]
+    },
+    {
+      "parameters": {
+        "url": "https://{{$env.NEXT_PUBLIC_APP_URL}}/api/reminders/business-followups",
+        "method": "POST",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.SUPABASE_SERVICE_ROLE_KEY}}"
+          }
+        }
+      },
+      "id": "10",
+      "name": "Check Business Follow-ups",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 900]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "cronExpression": "0 6 * * *"
+            }
+          ]
+        }
+      },
+      "id": "11",
+      "name": "PV & Goal Progress Rollup",
+      "type": "n8n-nodes-base.cron",
+      "typeVersion": 1,
+      "position": [250, 1050]
+    },
+    {
+      "parameters": {
+        "url": "https://{{$env.NEXT_PUBLIC_APP_URL}}/api/reminders/progress-rollup",
+        "method": "POST",
+        "options": {
+          "headers": {
+            "Authorization": "Bearer {{$env.SUPABASE_SERVICE_ROLE_KEY}}"
+          }
+        }
+      },
+      "id": "12",
+      "name": "Run Progress Rollup",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [500, 1050]
+    }
+  ],
+  "connections": {
+    "Morning Briefing Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Morning Briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Weekly Review Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Weekly Review Prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily Report Reminder Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Daily Report Reminder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Task Reminder Check (Every 15min)": {
+      "main": [
+        [
+          {
+            "node": "Check Task Reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Business Follow-ups Trigger": {
+      "main": [
+        [
+          {
+            "node": "Check Business Follow-ups",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "PV & Goal Progress Rollup": {
+      "main": [
+        [
+          {
+            "node": "Run Progress Rollup",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "timezone": "Africa/Lagos"
+  },
+  "tags": ["jarvis", "reminders", "automation"]
+}

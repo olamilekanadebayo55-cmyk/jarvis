@@ -1,0 +1,41 @@
+[project]
+ref = "local"
+
+[db]
+port = 54322
+
+[api]
+port = 54321
+
+[studio]
+port = 54323
+
+[inbucket]
+port = 54324
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_signup = true
+enable_anonymous_sign_ins = false
+min_password_length = 8
+password_min_char_types = 3
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+
+[auth.sms]
+enable_signup = false
+
+[auth.external]
+phone_enabled = false
+
+[auth.hooks]
+max_user_db_size = 10485760
+
+[storage]
+enabled = true
+file_size_limit = 52428800
