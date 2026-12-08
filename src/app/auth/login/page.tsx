@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toast } from 'sonner';
@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { Loader2, Mail, Lock } from 'lucide-react';
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const supabase = createClient();
@@ -17,7 +17,9 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [isSignup, setIsSignup] = useState(false);
 
-  const redirectTo = searchParams.get('redirect') || '/';
+  const requested = searchParams.get('redirect') || '/';
+  const redirectTo =
+    requested.startsWith('/') && !requested.startsWith('//') ? requested : '/';
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,7 +31,7 @@ export default function LoginPage() {
           email,
           password,
           options: {
-            emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${redirectTo}`,
+            emailRedirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirectTo)}`,
           },
         });
 
@@ -62,7 +64,7 @@ export default function LoginPage() {
     const { error } = await supabase.auth.signInWithOAuth({
       provider,
       options: {
-        redirectTo: `${window.location.origin}/auth/callback?redirect=${redirectTo}`,
+        redirectTo: `${window.location.origin}/auth/callback?redirect=${encodeURIComponent(redirectTo)}`,
       },
     });
     if (error) {
@@ -87,7 +89,10 @@ export default function LoginPage() {
               Email
             </label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+              <Mail
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={18}
+              />
               <Input
                 id="email"
                 type="email"
@@ -106,7 +111,10 @@ export default function LoginPage() {
               Password
             </label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={18} />
+              <Lock
+                className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+                size={18}
+              />
               <Input
                 id="password"
                 type="password"
@@ -126,8 +134,10 @@ export default function LoginPage() {
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 {isSignup ? 'Creating account...' : 'Signing in...'}
               </>
+            ) : isSignup ? (
+              'Create Account'
             ) : (
-              isSignup ? 'Create Account' : 'Sign In'
+              'Sign In'
             )}
           </Button>
         </form>
@@ -143,6 +153,7 @@ export default function LoginPage() {
 
         <div className="grid grid-cols-2 gap-3">
           <Button
+            type="button"
             variant="outline"
             onClick={() => handleOAuth('google')}
             disabled={loading}
@@ -168,6 +179,7 @@ export default function LoginPage() {
             Google
           </Button>
           <Button
+            type="button"
             variant="outline"
             onClick={() => handleOAuth('github')}
             disabled={loading}
@@ -191,5 +203,13 @@ export default function LoginPage() {
         </p>
       </div>
     </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={null}>
+      <LoginForm />
+    </Suspense>
   );
 }
